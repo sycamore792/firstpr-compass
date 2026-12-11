@@ -4,6 +4,8 @@ Find a good first issue in open-source AI agent projects, check that it is still
 learn the project's contribution rules, and keep a plan for your first pull request. Then
 ask an in-page assistant to do the same for you, in plain words.
 
+**Live site:** https://sycamore792.github.io/firstpr-compass/
+
 An entry for the Open Agentic Web Challenge. Two folders:
 
 - `base-site/`: the website on its own. Plain HTML, CSS and JavaScript modules, no build
