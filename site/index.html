@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FirstPR Compass · Your first contribution to open-source AI agents</title>
+    <meta name="description" content="Find open, unassigned good first issues in 25 open-source AI agent projects, see whether anyone already took them, and get each project's contributing checklist. No login needed.">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#finder">Skip to the issue finder</a>
+    <header class="site-header" id="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="FirstPR Compass home">
+          <img src="favicon.svg" alt="" width="34" height="34">
+          <span>FirstPR <strong>Compass</strong></span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="#finder">Find issues</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#assistant">Ask the assistant</a></li>
+            <li><a href="#plan">My plan <span class="count-badge" id="plan-count" aria-label="0 saved issues">0</span></a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">For first-time contributors</p>
+            <h1 id="hero-title">Make your first pull request to an open-source AI agent project.</h1>
+            <p class="lede">Agent frameworks, MCP SDKs, coding agents and eval tools get more interest than they can guide. FirstPR Compass finds the issues their maintainers marked for newcomers, checks whether someone already took them, and turns each project's contributing guide into a checklist you can follow.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#finder">Find an issue</a>
+              <a class="button ghost" href="#assistant">Ask the assistant</a>
+            </div>
+          </div>
+          <ul class="hero-stats" aria-label="At a glance">
+            <li><strong id="stat-projects">25</strong><span>curated projects</span></li>
+            <li><strong id="stat-categories">7</strong><span>categories</span></li>
+            <li><strong>Live</strong><span>from GitHub, read-only</span></li>
+            <li><strong>0</strong><span>logins or tokens needed</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="finder" aria-labelledby="finder-title" tabindex="-1">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="finder-title">Find a good first issue</h2>
+            <p>Open issues with nobody assigned, searched live in the projects below. Narrow them down, then open one to see whether it is still free and how to start.</p>
+          </div>
+          <div class="finder-layout">
+            <form class="filters card" id="filter-form" aria-label="Issue filters" novalidate>
+              <div class="field">
+                <label for="filter-repo">Project</label>
+                <select id="filter-repo" name="repo">
+                  <option value="">All catalog projects</option>
+                </select>
+              </div>
+              <fieldset class="field">
+                <legend>Main language</legend>
+                <div class="chip-checks" id="filter-languages"></div>
+              </fieldset>
+              <fieldset class="field">
+                <legend>Category</legend>
+                <div class="chip-checks" id="filter-categories"></div>
+              </fieldset>
+              <div class="field">
+                <label for="filter-label">Label</label>
+                <select id="filter-label" name="label">
+                  <option value="good-first-issue">Good first issue</option>
+                  <option value="help-wanted">Help wanted</option>
+                  <option value="either">Either</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="filter-active">Active within</label>
+                  <select id="filter-active" name="activeWithinDays">
+                    <option value="">Any time</option>
+                    <option value="7">7 days</option>
+                    <option value="30">30 days</option>
+                    <option value="90">90 days</option>
+                    <option value="365">1 year</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filter-comments">Comments</label>
+                  <select id="filter-comments" name="maxComments">
+                    <option value="">Any number</option>
+                    <option value="0">None yet</option>
+                    <option value="2">2 or fewer</option>
+                    <option value="5">5 or fewer</option>
+                    <option value="10">10 or fewer</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="filter-sort">Sort by</label>
+                <select id="filter-sort" name="sort">
+                  <option value="newest">Newest first</option>
+                  <option value="recently-updated">Recently active</option>
+                  <option value="fewest-comments">Fewest comments</option>
+                  <option value="most-reactions">Most 👍</option>
+                </select>
+              </div>
+              <label class="check-line" for="filter-hide-linked">
+                <input type="checkbox" id="filter-hide-linked" name="hideLinkedPRs">
+                <span>Only issues with no linked pull request</span>
+              </label>
+              <p class="field-error" id="filter-error" role="alert" hidden></p>
+              <div class="form-actions">
+                <button class="button primary" type="submit" id="filter-submit">Search issues</button>
+                <button class="button ghost" type="button" id="filter-reset">Reset</button>
+              </div>
+            </form>
+
+            <div class="results">
+              <div class="results-bar">
+                <p id="results-status" role="status" aria-live="polite">Choose filters and search, or wait a moment for the newest issues.</p>
+                <p class="rate-note" id="rate-limit-note"></p>
+              </div>
+              <ol class="issue-list" id="results-list" aria-label="Issues found"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section detail-section" id="issue-detail" aria-labelledby="detail-title" tabindex="-1" hidden>
+        <div class="wrap">
+          <article class="card detail-card">
+            <div class="detail-head">
+              <p class="detail-repo" id="detail-repo"></p>
+              <h2 id="detail-title"><a id="detail-link" href="#" target="_blank" rel="noopener noreferrer"></a></h2>
+              <p class="detail-meta" id="detail-meta"></p>
+              <button class="icon-button" type="button" id="detail-close" aria-label="Close the issue panel">×</button>
+            </div>
+            <p class="readiness" id="detail-readiness" role="status"></p>
+            <div class="detail-grid">
+              <div>
+                <h3>Is it still free?</h3>
+                <ul class="signal-list" id="detail-signals"></ul>
+                <h3>What the issue says</h3>
+                <p class="excerpt" id="detail-excerpt"></p>
+              </div>
+              <div>
+                <h3>How to start</h3>
+                <p id="detail-guide-status"></p>
+                <ul class="guide-list" id="detail-guide-list"></ul>
+                <p class="guide-sections" id="detail-guide-sections"></p>
+                <p><a id="detail-guide-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Read the full contributing guide on GitHub ↗</a></p>
+              </div>
+            </div>
+            <div class="detail-actions">
+              <button class="button primary" type="button" id="detail-save" aria-pressed="false">Save to my plan</button>
+              <a class="button ghost" id="detail-open" href="#" target="_blank" rel="noopener noreferrer">Open the issue on GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="assistant" class="section assistant" aria-labelledby="assistant-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="assistant-heading">Ask FirstPR Compass</h2>
+            <p>Tell the assistant what you know and what interests you. It searches the same live issues, checks whether one is still free, reads the project's contributing guide, and keeps your plan up to date. It cannot claim issues, comment or open pull requests for you.</p>
+          </div>
+          <p class="assistant-note">Your messages and the GitHub data the assistant reads go to the AI provider you choose in the settings below, with your own key. The assistant only reads GitHub, and changes nothing but your plan in this browser.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="projects" aria-labelledby="projects-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="projects-title">The projects</h2>
+            <p>25 well-known open-source AI agent and LLM tooling projects, each checked to be public and not archived. Pick one to search only its issues.</p>
+          </div>
+          <div class="category-chips" id="category-chips" role="group" aria-label="Show projects in a category"></div>
+          <ul class="project-grid" id="project-grid"></ul>
+        </div>
+      </section>
+
+      <section class="section" id="plan" aria-labelledby="plan-title" tabindex="-1">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="plan-title">My plan</h2>
+            <p>Issues you saved, with the four steps to a first pull request. Saved in this browser only; clearing site data removes them.</p>
+          </div>
+          <p class="empty" id="plan-empty">Nothing saved yet. Use “Save to my plan” on an issue.</p>
+          <p class="plan-summary" id="plan-summary" role="status"></p>
+          <ol class="plan-list" id="plan-list"></ol>
+          <div class="plan-actions">
+            <button class="button ghost" type="button" id="plan-copy">Copy my plan as Markdown</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="how-it-works" aria-labelledby="how-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="how-title">How it works, and what it will not do</h2>
+          </div>
+          <div class="facts-grid">
+            <div class="card">
+              <h3>What it does</h3>
+              <ul class="tick-list" id="facts-does"></ul>
+            </div>
+            <div class="card">
+              <h3>What it never does</h3>
+              <ul class="cross-list" id="facts-doesnt"></ul>
+            </div>
+            <div class="card">
+              <h3>Limits and good guides</h3>
+              <p id="facts-rate"></p>
+              <ul class="link-list" id="facts-links"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>FirstPR Compass is open source under the MIT license. Issue data comes live from GitHub's public API. Not affiliated with GitHub or with the projects listed.</p>
+        <noscript><p>FirstPR Compass needs JavaScript to search GitHub. The project list is on each project's GitHub page under “Issues → Labels → good first issue”.</p></noscript>
+      </div>
+    </footer>
+  </body>
+</html>

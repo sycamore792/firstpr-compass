@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "firstpr_compass",
+      "front_man": "firstpr_compass_assistant",
+      "aliases": [
+        "firstpr_compass",
+        "firstpr_compass_assistant"
+      ],
+      "url": "firstpr_compass"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

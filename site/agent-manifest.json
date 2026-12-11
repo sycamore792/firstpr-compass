@@ -1,0 +1,87 @@
+{
+  "brand": "FirstPR Compass Assistant",
+  "networks": [
+    {
+      "name": "firstpr_compass",
+      "front_man": "firstpr_compass_assistant",
+      "hocon": "./firstpr_compass.network.json",
+      "description": "Ask me to find good first issues in open-source AI agent projects, check whether one is still free, and plan your first pull request.",
+      "tags": [
+        "agentified-website",
+        "open-source",
+        "good-first-issues",
+        "developer-onboarding"
+      ],
+      "sample_queries": [
+        "Which MCP projects do you cover, and in which languages?",
+        "Find good first issues in Python agent frameworks that were active in the last 30 days and have 2 comments or fewer.",
+        "What does the contributing guide of modelcontextprotocol/python-sdk ask first-time contributors to do?",
+        "Find the newest good first issue in run-llama/llama_index, check whether it is still free, and tell me how to start.",
+        "Save the newest good first issue in crewAIInc/crewAI to my plan, then show my plan.",
+        "Claim issue 24723 in run-llama/llama_index for me and open a pull request with a fix."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. The site's own actions read GitHub's public API directly."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "firstpr_compass",
+    "front_man": "firstpr_compass_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0e4a5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "firstpr_compass",
+        "front_man": "firstpr_compass_assistant",
+        "aliases": [
+          "firstpr_compass",
+          "firstpr_compass_assistant"
+        ],
+        "url": "firstpr_compass"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_catalog",
+      "find_issues",
+      "get_issue_details",
+      "get_contribution_guide",
+      "get_shortlist",
+      "add_to_shortlist",
+      "remove_from_shortlist",
+      "set_plan_step"
+    ]
+  }
+}
