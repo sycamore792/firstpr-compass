@@ -549,7 +549,7 @@ export class CompassPage {
     ];
     const linked = details.linkedPullRequests;
     if (linked.checked) {
-      signals.push([linked.openCount === 0, linked.openCount === 0 ? "No open pull request mentions it" : `${linked.openCount} open pull request${linked.openCount === 1 ? "" : "s"} mention it`]);
+      signals.push([linked.openCount === 0, linked.openCount === 0 ? "No open pull request mentions it" : `${linked.openCount} open pull request${linked.openCount === 1 ? " mentions" : "s mention"} it`]);
     } else {
       signals.push([null, "Linked pull requests not checked (GitHub limit)"]);
     }
@@ -557,7 +557,7 @@ export class CompassPage {
     if (claims.checked) {
       signals.push([claims.claimComments === 0, claims.claimComments === 0
         ? `No comment asks to take it (${claims.commentsRead} read)`
-        : `${claims.claimComments} comment${claims.claimComments === 1 ? "" : "s"} ask to take it, latest ${claims.latestClaim}`]);
+        : `${claims.claimComments} comment${claims.claimComments === 1 ? " asks" : "s ask"} to take it, latest ${claims.latestClaim}`]);
     } else {
       signals.push([null, "Comments not checked (GitHub limit)"]);
     }
