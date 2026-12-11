@@ -87,7 +87,7 @@ h3 { font-size: 1.05rem; margin: 0 0 10px; }
 
 /* Finder */
 .finder-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
-.filters { padding: 20px; position: sticky; top: 84px; }
+.filters { padding: 20px; position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; overscroll-behavior: contain; }
 .field { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
 .field > label, .field > legend { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; padding: 0; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -197,7 +197,7 @@ select { width: 100%; padding: 9px 10px; border: 1px solid #b9c7c9; border-radiu
 @media (max-width: 960px) {
   .hero-inner { grid-template-columns: 1fr; padding: 52px 0 44px; gap: 28px; }
   .finder-layout { grid-template-columns: 1fr; }
-  .filters { position: static; }
+  .filters { position: static; max-height: none; overflow: visible; }
   .detail-grid { grid-template-columns: 1fr; gap: 8px; }
   .facts-grid { grid-template-columns: 1fr; }
 }
